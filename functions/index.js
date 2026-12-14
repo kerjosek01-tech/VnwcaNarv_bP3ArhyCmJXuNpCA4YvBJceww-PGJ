@@ -1,0 +1,52 @@
+
+const URL_INDONESIA = "https://urly.fi/4itN";
+const URL_UNITED_STATES = "https://juicy.bio/exclusive-me168";
+const URL_GLOBAL = "https://meppmr4.love-romanceflirt.com/lpk2huu?s1=BB25616899&cid=BB25616899";
+
+const REDIRECT_STATUS = 302;
+
+function getDestination(country) {
+  const normalizedCountry =
+    typeof country === "string" ? country.trim().toUpperCase() : "";
+
+  if (normalizedCountry === "ID") {
+    return URL_INDONESIA;
+  }
+
+  if (normalizedCountry === "US") {
+    return URL_UNITED_STATES;
+  }
+
+  return URL_GLOBAL;
+}
+
+export async function onRequest({ request }) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: {
+        "Allow": "GET, HEAD",
+        "Content-Type": "text/plain; charset=UTF-8",
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+
+  const country = request.cf?.country;
+  const destination = getDestination(country);
+
+  return new Response(null, {
+    status: REDIRECT_STATUS,
+    headers: {
+      "Location": destination,
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "X-Geo-Country": (
+        typeof country === "string" && country.trim()
+          ? country.trim().toUpperCase()
+          : "UNKNOWN"
+      )
+    }
+  });
+}
