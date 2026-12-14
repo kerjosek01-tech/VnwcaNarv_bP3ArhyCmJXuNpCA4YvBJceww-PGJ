@@ -1,7 +1,7 @@
 
-const URL_INDONESIA = "https://urly.fi/4itN";
-const URL_UNITED_STATES = "https://juicy.bio/exclusive-me168";
-const URL_GLOBAL = "https://meppmr4.love-romanceflirt.com/lpk2huu?s1=BB25616899&cid=BB25616899";
+const URL_INDONESIA = "https://urly.fi/4ixO";
+const URL_UNITED_STATES = "https://fwd.gr/1n5i4i03";
+const URL_GLOBAL = "https://fwd.gr/5d3h240a";
 
 const REDIRECT_STATUS = 302;
 
